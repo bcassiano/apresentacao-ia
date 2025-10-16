@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Estratégica de IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Corporate Calm -->
+    <!-- Application Structure Plan: A single-page, vertical scrolling narrative designed for an executive audience. The flow is structured as Problem -> Diagnosis -> Solution -> Action Plan -> Next Steps. This classic persuasive structure starts with the known pain point (stagnation), diagnoses the root cause (reactive sales), presents a clear strategic solution (AI), and provides a concrete, interactive action plan (the two priority projects). This is more effective than a static report or a complex dashboard because it guides the user through a compelling story, making the case for investment clear and logical. -->
+    <!-- Visualization & Content Choices: 
+        - Stagnation Data -> Goal: Create Urgency -> Viz: Line Chart (Chart.js) showing 5 years of flat revenue -> Interaction: Hover for details -> Justification: A visual of stagnation is more impactful than text.
+        - Reactive vs. Predictive Sales -> Goal: Explain the core problem -> Method: A comparative diagram (HTML/Tailwind) with icons -> Interaction: Static -> Justification: Clearly contrasts the "old way" with the "new way".
+        - Priority Projects -> Goal: Organize and detail the action plan -> Method: Interactive tabs/buttons (JS toggle) -> Interaction: User clicks to reveal details for each project -> Justification: Prevents information overload and allows directors to focus on the specifics of each initiative.
+        - Technology Stack -> Goal: Build confidence -> Method: Highlighted logos and a progress bar (HTML/Tailwind) -> Interaction: Static -> Justification: Quickly communicates tech choices and shows progress.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F7F4;
+            color: #333;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 40vh;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .tab-button.active {
+            background-color: #0d9488;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .tab-content {
+            display: none;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <h1 class="text-2xl md:text-3xl font-bold text-teal-700">Proposta de Foco Estratégico em IA</h1>
+            <p class="text-gray-600 mt-1">Impulsionando o Crescimento com Análise Preditiva</p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+        <section id="cenario" class="text-center mb-16 md:mb-24">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">O Cenário Atual: Um Desafio de 5 Anos</h2>
+            <p class="max-w-3xl mx-auto text-lg text-gray-600 mb-8">
+                Esta seção ilustra nosso principal desafio de negócio: a estagnação da receita nos últimos cinco anos. O gráfico abaixo visualiza essa realidade, estabelecendo a urgência para a mudança de paradigma que propomos.
+            </p>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="problema" class="mb-16 md:mb-24">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-4">O Problema Central: A Qualidade da Venda</h2>
+             <p class="max-w-3xl mx-auto text-lg text-gray-600 mb-12 text-center">
+                Aqui, detalhamos a causa raiz da nossa estagnação. A nossa abordagem de vendas é reativa, o que gera uma série de consequências negativas. Esta seção compara o modelo atual com o modelo preditivo que a IA pode nos proporcionar.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-red-50 p-6 rounded-xl border border-red-200">
+                    <h3 class="text-2xl font-bold text-red-800 mb-4">Hoje: Venda Reativa ⚠️</h3>
+                    <p class="text-red-700 mb-6">Apenas respondemos às solicitações, sem proatividade.</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="text-2xl mr-3">📦</span>
+                            <div>
+                                <h4 class="font-semibold">Rupturas de Estoque</h4>
+                                <p class="text-gray-600 text-sm">Vendemos sem analisar o impacto na cadeia de suprimentos.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                             <span class="text-2xl mr-3">🚶</span>
+                            <div>
+                                <h4 class="font-semibold">Perda de Clientes</h4>
+                                <p class="text-gray-600 text-sm">A falta de produtos e estratégia gera insatisfação e churn.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-2xl mr-3">📉</span>
+                            <div>
+                                <h4 class="font-semibold">Ineficiência e Oportunidades Perdidas</h4>
+                                <p class="text-gray-600 text-sm">Deixamos de otimizar o mix e aumentar o ticket médio.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-teal-50 p-6 rounded-xl border border-teal-200">
+                    <h3 class="text-2xl font-bold text-teal-800 mb-4">Amanhã: Venda Preditiva ✨</h3>
+                    <p class="text-teal-700 mb-6">Com IA, antecipamos necessidades e agimos de forma consultiva.</p>
+                     <ul class="space-y-4">
+                        <li class="flex items-start">
+                           <span class="text-2xl mr-3">✅</span>
+                            <div>
+                                <h4 class="font-semibold">Estoque Otimizado</h4>
+                                <p class="text-gray-600 text-sm">Previsão de demanda para evitar rupturas e excessos.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                             <span class="text-2xl mr-3">🤝</span>
+                            <div>
+                                <h4 class="font-semibold">Retenção e Fidelização</h4>
+                                <p class="text-gray-600 text-sm">Abordagem consultiva que fortalece o relacionamento.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                             <span class="text-2xl mr-3">📈</span>
+                            <div>
+                                <h4 class="font-semibold">Crescimento de Receita</h4>
+                                <p class="text-gray-600 text-sm">Sugestões inteligentes de cross-sell e upsell.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="solucao" class="bg-white p-8 rounded-xl shadow-lg mb-16 md:mb-24">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-4">A Solução Estratégica: IA para Mudar o Jogo</h2>
+            <p class="max-w-3xl mx-auto text-lg text-gray-600 mb-10 text-center">
+                Nossa proposta se baseia em um princípio claro e pragmático. Todo projeto de IA deve ser validado por um de dois critérios de alto impacto, garantindo retorno sobre o investimento e alinhamento estratégico.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="text-center p-6 bg-gray-50 rounded-lg">
+                    <div class="text-5xl mb-4">💰</div>
+                    <h3 class="text-xl font-bold text-gray-800">Redução de Custo Imediata</h3>
+                    <p class="text-gray-600 mt-2">Otimizar processos, automatizar tarefas e eliminar ineficiências que impactam o resultado financeiro.</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-lg">
+                    <div class="text-5xl mb-4">🧠</div>
+                    <h3 class="text-xl font-bold text-gray-800">Informação Estratégica</h3>
+                    <p class="text-gray-600 mt-2">Gerar insights preditivos que capacitem a liderança para tomar decisões mais rápidas e assertivas.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projetos" class="mb-16 md:mb-24">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-4">Projetos Prioritários: Foco e Ação Imediata</h2>
+            <p class="max-w-3xl mx-auto text-lg text-gray-600 mb-10 text-center">
+                Para garantir resultados rápidos e tangíveis, definimos dois projetos de alto impacto como nosso foco inicial. Clique em cada um para explorar os detalhes, objetivos e o papel da Inteligência Artificial.
+            </p>
+            <div class="flex justify-center space-x-4 mb-8">
+                <button id="tab-televendas" class="tab-button active text-lg py-3 px-6 rounded-full transition duration-300 ease-in-out bg-white shadow">
+                    Potencializar Televendas
+                </button>
+                <button id="tab-validacao" class="tab-button text-lg py-3 px-6 rounded-full transition duration-300 ease-in-out bg-white shadow">
+                    Validação de Pedidos
+                </button>
+            </div>
+            <div class="bg-white p-8 rounded-xl shadow-lg min-h-[350px]">
+                <div id="content-televendas" class="tab-content active">
+                    <h3 class="text-2xl font-bold text-teal-800 mb-3">Projeto 1: Potencializando o Televendas com IA</h3>
+                    <p class="text-gray-600 mb-6"><strong>Oportunidade:</strong> Nossa equipe de televendas já apresenta bons resultados. Com as ferramentas certas, o potencial de crescimento é imenso. O objetivo é transformá-los em uma força de vendas proativa e consultiva.</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Mix de produtos ideal:</strong> Sugestão automática do mix perfeito para cada perfil de cliente.</li>
+                        <li><strong>Oportunidades em tempo real:</strong> Identificação de chances de cross-sell e upsell durante a chamada.</li>
+                        <li><strong>Otimização de contato:</strong> Análise preditiva para definir o melhor timing e frequência de ligações.</li>
+                    </ul>
+                </div>
+                <div id="content-validacao" class="tab-content">
+                    <h3 class="text-2xl font-bold text-teal-800 mb-3">Projeto 2: "Robô" de Validação Inteligente de Pedidos</h3>
+                     <p class="text-gray-600 mb-6"><strong>Oportunidade:</strong> Evitar problemas que nascem de pedidos desalinhados, especialmente os de grandes clientes via EDI. O objetivo é analisar 100% dos pedidos antes do faturamento para garantir sua qualidade.</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Análise comparativa:</strong> O "robô" compara o pedido com o histórico de vendas, mix e perfil do cliente.</li>
+                        <li><strong>Identificação de desvios:</strong> Detecta anomalias críticas, como ausência de itens essenciais ou quantidades atípicas.</li>
+                        <li><strong>Alerta para correção:</strong> Notifica a equipe para uma ação proativa, antes de gerar problemas de estoque ou insatisfação.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="tecnologia" class="bg-white p-8 rounded-xl shadow-lg">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-4">Tecnologia, Parcerias e Status</h2>
+            <p class="max-w-3xl mx-auto text-lg text-gray-600 mb-10 text-center">
+                Nossa decisão tecnológica é fruto de uma análise cuidadosa do mercado. Escolhemos uma plataforma robusta e contamos com parceiros especialistas, além de já termos uma prova de conceito em andamento para mitigar riscos.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <h4 class="font-bold text-lg mb-2 text-gray-700">Plataformas Avaliadas</h4>
+                    <p class="text-gray-500">Salesforce, AWS, Snowflake</p>
+                </div>
+                <div class="text-center p-4 rounded-lg bg-teal-100 border border-teal-500">
+                     <h4 class="font-bold text-lg mb-2 text-teal-800">Solução Recomendada</h4>
+                    <p class="text-teal-900 font-semibold text-xl">Google Cloud Platform</p>
+                </div>
+                <div class="text-center">
+                    <h4 class="font-bold text-lg mb-2 text-gray-700">Apoio Especializado</h4>
+                    <p class="text-gray-500">Consultoria de IA (São José dos Campos)</p>
+                </div>
+            </div>
+             <div class="mt-10">
+                <h4 class="font-bold text-lg mb-3 text-center text-gray-700">Status da Prova de Conceito (PoC)</h4>
+                <div class="w-full bg-gray-200 rounded-full h-4">
+                    <div class="bg-teal-600 h-4 rounded-full" style="width: 40%"></div>
+                </div>
+                <p class="text-center text-sm text-gray-600 mt-2">Trabalho inicial liderado por Bruno em andamento para validar viabilidade.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+            <h3 class="text-2xl font-bold mb-3">Próximos Passos</h3>
+            <p class="max-w-2xl mx-auto text-gray-300 mb-6">
+                Buscamos a aprovação da diretoria para avançar com o desenvolvimento e implementação formal dos dois projetos prioritários apresentados. O próximo passo será detalhar o cronograma, o investimento e os recursos necessários.
+            </p>
+            <p class="text-gray-400">&copy; 2025 - Apresentação Estratégica de IA</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            const revenueChart = new Chart(revenueCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023', '2024'],
+                    datasets: [{
+                        label: 'Receita (em milhões de R$)',
+                        data: [50, 51, 50.5, 51.2, 50.8],
+                        borderColor: '#0d9488',
+                        backgroundColor: 'rgba(13, 148, 136, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.3,
+                        fill: true,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 48,
+                            title: {
+                                display: true,
+                                text: 'Receita (Milhões de R$)'
+                            }
+                        },
+                        x: {
+                           title: {
+                                display: true,
+                                text: 'Ano Fiscal'
+                           }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ` Receita: R$ ${context.parsed.y} Milhões`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const tabTelevendas = document.getElementById('tab-televendas');
+            const tabValidacao = document.getElementById('tab-validacao');
+            const contentTelevendas = document.getElementById('content-televendas');
+            const contentValidacao = document.getElementById('content-validacao');
+
+            function switchTab(activeTab, inactiveTab, activeContent, inactiveContent) {
+                activeTab.classList.add('active');
+                inactiveTab.classList.remove('active');
+                activeContent.classList.add('active');
+                inactiveContent.classList.remove('active');
+            }
+
+            tabTelevendas.addEventListener('click', () => {
+                switchTab(tabTelevendas, tabValidacao, contentTelevendas, contentValidacao);
+            });
+
+            tabValidacao.addEventListener('click', () => {
+                switchTab(tabValidacao, tabTelevendas, contentValidacao, contentTelevendas);
+            });
+        });
+    </script>
+</body>
+</html>
